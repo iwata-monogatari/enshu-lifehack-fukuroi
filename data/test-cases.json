@@ -18,5 +18,19 @@
   { "query": "図書館", "expectedHrefIncludesAny": ["/life/play-out/visit-library/"] },
   { "query": "粗大ごみ", "expectedHrefIncludesAny": ["/life/start-living/bulky-garbage-dropoff/", "/life/moving-out/bulk-garbage-cleaning/"] },
   { "query": "マイナンバー", "expectedHrefIncludesAny": ["/life/start-living/mynumber/", "/life/work-life/my-number-card/"] },
-  { "query": "認知症", "expectedHrefIncludesAny": ["/life/parents-care/dementia-consultation/"] }
+  { "query": "認知症", "expectedHrefIncludesAny": ["/life/parents-care/dementia-consultation/"] },
+  { "query": "燃えるゴミ", "maxRank": 1, "expectedHrefIncludesAny": ["/tools/collection/"] },
+  { "query": "ｺﾞﾐの日", "maxRank": 1, "expectedHrefIncludesAny": ["/kurashi-calendar/"] },
+  { "query": "袋井市 ごみの日", "maxRank": 1, "expectedHrefIncludesAny": ["/kurashi-calendar/"] },
+  { "query": "暮らしカレンダー", "maxRank": 1, "expectedHrefIncludesAny": ["/kurashi-calendar/"] },
+  { "query": "ゴミ 分別", "maxRank": 1, "expectedHrefIncludesAny": ["/tools/waste/"] },
+  { "query": "実家 売却", "maxRank": 1, "expectedHrefIncludesAny": ["/life/housing/sell-house/"] },
+  { "query": "実家じまい", "maxRank": 1, "expectedHrefIncludesAny": ["/life/housing/clean-parents-house/"] },
+  { "query": "空家 売りたい", "maxRank": 1, "expectedHrefIncludesAny": ["/life/housing/sell-house/"] },
+  { "query": "保育園 空き", "maxRank": 1, "expectedHrefIncludesAny": ["/tools/nursery/"] },
+  { "query": "市役所 営業時間", "maxRank": 1, "expectedHrefIncludesAny": ["/life/start-living/city-hall-branches/"] },
+  { "query": "じゅうみんひょう", "maxRank": 1, "expectedHrefIncludesAny": ["/life/start-living/certificates/"] },
+  { "query": "休日当番医", "maxRank": 1, "expectedHrefIncludesAny": ["/life/health-medical/holiday-night-emergency-care/"] },
+  { "query": "年末年始 ごみ", "maxRank": 1, "expectedHrefIncludesAny": ["/life/start-living/year-end-new-year/"] },
+  { "query": "デジタルクーポン", "maxRank": 1, "expectedHrefIncludesAny": ["/life/play-out/fukuroi-digital-coupon-2027/"] }
 ]

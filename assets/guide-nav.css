@@ -1,0 +1,33 @@
+/* 記事上部のナビゲーションと、関連ツールの可読性 */
+body:not(.home) header.site .wrap {gap:.7rem;padding-block:9px}
+body:not(.home) header.site .guide-search {
+  display:inline-flex;justify-content:center;align-items:center;
+  flex:0 0 auto;margin-left:auto;gap:.4rem;padding:0 .9rem;min-height:44px;
+  background:white;border-radius:.55rem;color:#115448;font-size:.9rem;font-weight:700;white-space:nowrap;
+}
+body:not(.home) header.site .guide-search:focus-visible {outline:3px solid #ffdc56;outline-offset:2px}
+body:not(.hub) .hero-visual:has(p) {
+  flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;
+}
+body:not(.hub) .hero-visual :is(.tool-entry,.outing-entry) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;
+  font-size:.875rem;font-weight:600;margin:0;padding:0;max-width:100%;color:white;line-height:1.5;
+}
+body:not(.hub) .hero-visual :is(.tool-entry,.outing-entry) a {
+  display:inline-flex;align-items:center;padding:.65rem .85rem;min-height:44px;
+  background:white;border-radius:.55rem;color:#14554a;text-decoration:underline;text-underline-offset:.2em;
+}
+body:not(.hub) .type-panels:not(:has(.is-active)) .type-panel:first-child {display:block}
+body:not(.hub) .type-panel:target {display:block;scroll-margin-top:1rem}
+body:not(.hub) .fb-thanks a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;margin-right:1rem}
+@media(max-width:720px){
+  body:not(.home) header.site .tag {display:none}
+  body:not(.home) header.site .logo {font-size:clamp(1rem,4.9vw,1.25rem)}
+  body:not(.home) header.site .guide-search {font-size:.84rem;padding-inline:.6rem}
+  body:not(.hub) .hero-visual h1 {line-height:1.4;font-size:clamp(1.27rem,5.7vw,1.5rem)}
+  body:not(.hub) .hero-visual :is(.tool-entry,.outing-entry) {display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px) {
+  .guide-search svg {display:none}
+  body:not(.home) header.site .wrap {padding-inline:10px;gap:.25rem}
+}

@@ -37,7 +37,7 @@ AI_SEARCH_BOTS = [
 ]
 
 DEFAULT_EXCLUDE = [".git", ".github", ".wrangler", "node_modules", "parts", "reports", "docs",
-                   "_staging", "scripts", "data", "__pycache__", "templates", "tools", "tests",
+                   "_staging", "scripts", "data", "__pycache__", "templates", "tests",
                    "functions", "migrations", "source-materials", "work-records", "logs"]
 
 

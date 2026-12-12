@@ -1,52 +1,114 @@
-import { searchTopics } from '/assets/search-core.mjs';
+import { searchTopics } from '/assets/search-core.mjs?v=20261212';
 
-let indexPromise = null;
+const input = document.getElementById('site-search-input');
+const results = document.getElementById('search-results');
+const status = document.getElementById('search-status');
+const form = input.form;
+const clear = document.getElementById('search-clear');
+let pending;
+let sequence = 0;
+let timer;
+
 function loadIndex() {
-  if (!indexPromise) {
-    indexPromise = fetch('/search-index.json').then((res) => res.json());
+  if (!pending) {
+    pending = fetch('/search-index.json?v=20261212')
+      .then(response => {
+        if (!response.ok) throw new Error('search index');
+        return response.json();
+      })
+      .then(items => {
+        if (!Array.isArray(items)) throw new Error('search data');
+        return items;
+      })
+      .catch(error => {
+        pending = null;
+        throw error;
+      });
   }
-  return indexPromise;
+  return pending;
 }
 
-function escapeHtml(text) {
-  return text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
 
-async function runSearch(query) {
-  const resultsEl = document.getElementById('search-results');
-  if (!resultsEl) return;
-  const value = (query || '').trim();
-  if (!value) {
-    resultsEl.innerHTML = '';
+function renderHits(hits) {
+  const list = document.createElement('ul');
+  for (const page of hits) {
+    const li = document.createElement('li');
+    const a = element('a', '', 'search-hit');
+    a.href = page.href;
+    const icon = element('span', page.icon, 'result-ic');
+    icon.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.append(element('strong', page.title), element('span', page.category));
+    const arrow = element('span', '›');
+    arrow.setAttribute('aria-hidden', 'true');
+    a.append(icon, label, arrow);
+    li.append(a);
+    list.append(li);
+  }
+  return list;
+}
+
+async function search(submit = false) {
+  clearTimeout(timer);
+  const id = ++sequence;
+  const query = input.value.trim();
+  results.replaceChildren();
+  status.textContent = '';
+  clear.hidden = !input.value;
+  if (!query) {
+    if (submit) {
+      status.textContent = '調べたい言葉を入力してください。';
+      input.focus();
+    }
     return;
   }
-  const items = await loadIndex();
-  const matched = searchTopics(items, value);
-  const safeQuery = escapeHtml(value);
-  resultsEl.innerHTML = matched.length
-    ? `<h2>「${safeQuery}」の候補</h2><ul>${matched
-        .map(
-          (page) =>
-            `<li><a class="search-hit" href="${page.href}"><span class="result-ic" aria-hidden="true">${page.icon}</span><span><strong>${page.title}</strong><span>${page.category}</span></span><span aria-hidden="true">›</span></a></li>`
-        )
-        .join('')}</ul>`
-    : `<h2>「${safeQuery}」の候補</h2><p class="mini">サイト内に一致する項目が見つかりませんでした。言葉を短くして検索してください。</p>`;
+  status.textContent = '検索中…';
+  try {
+    const items = await loadIndex();
+    if (id !== sequence) return;
+    const hits = searchTopics(items, query, {limit: 6});
+    status.textContent = hits.length
+      ? '「' + query + '」の候補を' + hits.length + '件表示'
+      : '一致する項目がありません。短い言葉で試すか、分野から探せます。';
+    if (hits.length) results.append(renderHits(hits));
+  } catch {
+    if (id !== sequence) return;
+    status.textContent = '検索データを読み込めません。もう一度「探す」を押すか、分野から探してください。';
+  }
+  if (!results.childElementCount) {
+    const fallback = element('a', '暮らしの13分野から探す');
+    fallback.href = '#category-links';
+    results.append(fallback);
+  }
+  if (submit) status.scrollIntoView({block: 'nearest'});
 }
 
-window.iwataSiteSearch = function iwataSiteSearch(event) {
+form.addEventListener('submit', event => {
   event.preventDefault();
-  const input = document.getElementById('site-search-input');
-  runSearch(input ? input.value : '');
-  return false;
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  const input = document.getElementById('site-search-input');
-  const initial = new URLSearchParams(window.location.search).get('q') || '';
-  loadIndex();
-  if (input && initial) {
-    input.value = initial;
-    runSearch(initial);
-  }
-  input?.addEventListener('input', () => runSearch(input.value));
+  search(true);
+});
+function onInput(event) {
+  sequence++;
+  clearTimeout(timer);
+  if (!input.value) return search();
+  if (!event.isComposing) timer = setTimeout(() => search(), 140);
+}
+input.addEventListener('input', onInput);
+input.addEventListener('compositionend', onInput);
+clear.addEventListener('click', () => {
+  input.value = '';
+  search();
+  input.focus();
+});
+const initial = new URLSearchParams(location.search).get('q');
+if (initial) input.value = initial.slice(0, 80);
+if (input.value) search();
+window.addEventListener('pageshow', event => {
+  if (event.persisted || (input.value && !status.textContent)) search();
 });

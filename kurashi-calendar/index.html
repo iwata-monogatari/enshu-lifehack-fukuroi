@@ -1,12 +1,12 @@
 <!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>袋井市のごみ・暮らしカレンダー｜地区別ごみの日・休日当番医・締切 | 袋井ライフハック</title>
-<meta name="description" content="袋井市の地区別のごみの日、休日当番医、給付金や手続きの締切を1ページに。地区を選ぶと公式の収集カレンダーが開き、締切までの残り日数も表示します。">
+<meta name="description" content="袋井市の自治会名から、燃やせるごみの直近の収集日を検索。資源・埋立ごみの市の日程表、休日当番医、手続きの締切も確認できます。">
 <meta name="search-keywords" content="袋井市 ごみの日 / 袋井市 ごみ カレンダー / 袋井市 休日当番医 / 袋井市 給付金 締切">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- PART:head-css:START --><link rel="stylesheet" href="/assets/site.css?v=20260705a"><!-- PART:head-css:END --><link rel="canonical" href="https://fukuroi.enshu-lifehack.com/kurashi-calendar/">
 <link rel="stylesheet" href="/assets/resident-guide.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "袋井市のごみ・暮らしカレンダー", "url": "https://fukuroi.enshu-lifehack.com/kurashi-calendar/", "description": "袋井市の地区別のごみの日、休日当番医、給付金や手続きの締切を1ページに。地区を選ぶと公式の収集カレンダーが開き、締切までの残り日数も表示します。", "dateModified": "2026-12-02", "inLanguage": "ja"}</script><!-- AISEO:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://fukuroi.enshu-lifehack.com/kurashi-calendar/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"袋井ライフハック","item":"https://fukuroi.enshu-lifehack.com/"},{"@type":"ListItem","position":2,"name":"ごみ・暮らしカレンダー","item":"https://fukuroi.enshu-lifehack.com/kurashi-calendar/"}]}]}</script><!-- AISEO:END -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "袋井市のごみ・暮らしカレンダー", "url": "https://fukuroi.enshu-lifehack.com/kurashi-calendar/", "description": "袋井市の自治会名から、燃やせるごみの直近の収集日を検索。資源・埋立ごみの市の日程表、休日当番医、手続きの締切も確認できます。", "dateModified": "2026-12-12", "inLanguage": "ja"}</script><!-- AISEO:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://fukuroi.enshu-lifehack.com/kurashi-calendar/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"袋井ライフハック","item":"https://fukuroi.enshu-lifehack.com/"},{"@type":"ListItem","position":2,"name":"ごみ・暮らしカレンダー","item":"https://fukuroi.enshu-lifehack.com/kurashi-calendar/"}]}]}</script><!-- AISEO:END -->
 </head><body>
 <!-- PART:header:START --><header class="site"><div class="wrap"><a class="logo" href="/">袋井ライフハック</a><span class="tag">袋井市の暮らしと手続きが、すぐわかる</span></div></header><!-- PART:header:END -->
 <!-- PART:disclaimer:START --><div class="disclaimer"><div class="wrap">袋井ライフハックは袋井市公式サイトではありません。最新・正確な情報は必ず公式ページで確認してください。</div></div><!-- PART:disclaimer:END -->
@@ -29,14 +29,30 @@
 .kc .kc-date{font-weight:800;color:var(--kc-acc);font-size:1.1rem}
 .kc .kc-tag{font-size:.75rem;border:1px solid var(--kc-acc);color:var(--kc-acc);border-radius:99px;padding:0 8px}
 .kc .kc-left{grid-column:1/-1;font-size:.85rem;font-weight:700}
-.kc li.kc-past{opacity:.45}.kc li.kc-next .kc-left{color:#b3261e}
+.kc li.kc-past{color:#5c6461}
+.kc .kc-today:empty,.kc [hidden]{display:none}
+.kc #kc-picker{display:grid;gap:.65rem}
+.kc #kc-picker label{font-weight:700}
+.kc #kc-filter{width:100%;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid #778f89;font:inherit;font-size:1rem}
+.kc #kc-result{display:grid;gap:.25rem;padding:1rem;border-radius:10px;background:#e6f4ee;color:#134c3f;line-height:1.6}
+.kc #kc-result span{font-weight:700;font-size:1.12rem}
+.kc #kc-reset{font:inherit;color:#15574a;border:1px solid #92b9ac;border-radius:8px;background:#fff;min-height:44px;padding:.3rem .75rem;cursor:pointer}
+.kc .kc-actions{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.kc .kc-actions p{margin:0;flex:1 1 15rem}
+body:not(.hub) .kc a.kc-btn{color:white;background:#155c4e;padding:.6rem}
+.kc .kc-box a:not(.kc-btn){text-decoration:underline;text-underline-offset:.2em}
+.kc .kc-box h2{font-size:clamp(1.13rem,3vw,1.45rem)}
+.kc .kc-dl small{font-size:.91rem}
+.kc .kc-dl a{font-weight:700}
+.kc .kc-box{scroll-margin-top:1rem}
+@media(max-width:440px){.kc li.kc-dl{grid-template-columns:auto 1fr;gap:.4rem}.kc li.kc-dl b{grid-column:1/-1}.kc .kc-tag{justify-self:start}.kc nav.kc-jump a{padding:.3rem;font-size:.88rem}}.kc li.kc-next .kc-left{color:#b3261e}
 .kc .kc-note{font-size:.85rem;color:#555}
 .kc .kc-bm{background:#fff8e1;border:1px solid #f0d78c;border-radius:12px;padding:10px 14px;margin:14px 0}
 </style>
 <p class="breadcrumb"><a href="/">袋井ライフハック</a> ／ ごみ・暮らしカレンダー</p>
 <h1><span aria-hidden="true">🗓️</span> 袋井市のごみ・暮らしカレンダー</h1>
-<p class="kc-lead">地区別のごみの日、休日の当番医、給付金や手続きの締切を、1ページにまとめました。<strong>ブックマークしておくと、毎週・毎月すぐ開けます。</strong></p>
-<p class="kc-today" id="kc-today">今日の日付を読み込み中…</p>
+<p class="kc-lead">自治会名で燃やせるごみの収集日を調べられます。休日の受診先や手続きの期限もこちらから。</p>
+<p class="kc-today" id="kc-today"></p>
 <nav class="kc-jump" aria-label="ページ内の移動">
 <a href="#kc-gomi"><span aria-hidden="true">🗑️</span>ごみの日</a>
 <a href="#kc-med"><span aria-hidden="true">🏥</span>休日当番医</a>
@@ -45,60 +61,62 @@
 
 <section class="kc-box" id="kc-gomi">
 <h2><span aria-hidden="true">🗑️</span> 地区別のごみの日</h2>
-<p>燃やせるごみと資源・埋立ごみで日程表が分かれ、地区ごとに収集日が異なります。</p>
-<label for="kc-district"><b>地区を選ぶ</b></label>
-<select id="kc-district"><option value="https://www.city.fukuroi.shizuoka.jp/soshiki/31/gomi/11393.html">全地区（燃やせるごみ・資源/埋立ごみ日程表）</option></select>
-<a class="kc-btn" id="kc-open" href="https://www.city.fukuroi.shizuoka.jp/soshiki/31/gomi/11393.html" target="_blank" rel="noopener">この地区の公式カレンダーを開く</a>
-<p class="kc-note">選んだ地区は、この端末に記憶されます（次回から自動で選択）。</p>
-<h3>年末年始・分別に迷ったら</h3>
-<ul class="kc-links"><li><a href="https://www.city.fukuroi.shizuoka.jp/soshiki/31/gomi/11393.html" target="_blank" rel="noopener">全地区（燃やせるごみ・資源/埋立ごみ日程表）</a></li><li><a href="https://www.city.fukuroi.shizuoka.jp/soshiki/31/gomi/11394.html" target="_blank" rel="noopener">地区別の年末年始ごみ処理一覧</a></li><li><a href="https://www2.wagmap.jp/fukuroi/Portal" target="_blank" rel="noopener">どまんなか袋井naviで集積所を探す</a></li></ul>
-<p class="kc-note">年末年始は収集日がずれる地区があります。12月中に公式カレンダーで最終収集日と収集開始日を確認してください。</p>
+<p>燃やせるごみは自治会ごとに曜日が決まります。新屋や久津部など、同じ地名でも曜日が分かれる地域は、括弧内の目印まで確認してください。</p>
+<div id="kc-picker" hidden>
+  <label for="kc-filter">自治会名を絞り込む（任意）</label>
+  <input id="kc-filter" type="search" placeholder="例　浅羽、新屋、久津部" autocomplete="off">
+  <label for="kc-district">燃やせるごみの自治会を選ぶ</label>
+  <select id="kc-district" aria-describedby="kc-storage"><option value="">自治会を選ぶ</option></select>
+  <div class="kc-actions"><p class="kc-note" id="kc-storage">選んだ自治会名は、このブラウザに保存されます。</p><button type="button" id="kc-reset">選択と保存を解除</button></div>
+</div>
+<p id="kc-result" role="status">収集日は下の袋井市公式の表から確認できます。</p>
+<p class="kc-note">令和8年度（2027年3月31日まで）の予定です。12月31日〜1月3日の休止を反映しています。収集当日は朝8時30分までに出してください。</p>
+<p><a href="/tools/collection/">日付を指定して収集日を調べる</a> ／ <a href="/tools/waste/">品目から分別を調べる</a></p>
+<h3>袋井市の収集日程表・集積所</h3>
+<a class="kc-btn" id="kc-open" href="https://www.city.fukuroi.shizuoka.jp/kurashi_tetsuzuki/gomi_recycle/gomi/14930.html">資源ごみ・埋立ごみの日程表を開く</a>
+<ul class="kc-links"><li><a href="https://www.city.fukuroi.shizuoka.jp/soshiki/31/gomi/11393.html" target="_blank" rel="noopener">燃やせるごみの自治会別日程表</a></li><li><a href="https://www.city.fukuroi.shizuoka.jp/soshiki/31/gomi/11394.html" target="_blank" rel="noopener">地区別の年末年始ごみ処理一覧</a></li><li><a href="https://www2.wagmap.jp/fukuroi/Portal" target="_blank" rel="noopener">どまんなか袋井naviで集積所を探す</a></li></ul>
+<p class="kc-note">資源ごみ・埋立ごみは燃やせるごみと別の日程表です。地区と集積所を市の表で確かめてください。</p>
 </section>
 
 <section class="kc-box" id="kc-med">
 <h2><span aria-hidden="true">🏥</span> 休日当番医・夜間の相談</h2>
 <p>日曜・祝日・年末年始の当番医は毎週変わります。<strong>受診前に当日の当番を公式ページで確認し、電話してから</strong>向かってください。</p>
-<ul class="kc-links"><li><a href="https://www.city.fukuroi.shizuoka.jp/kenko_iryo/iryo/kyujitsukyukyu/11441.html" target="_blank" rel="noopener">袋井市 救急医療体制</a></li><li><a href="https://www.city.fukuroi.shizuoka.jp/kurashi_tetsuzuki/bosai_anzen/kyujitsukyukyu/11445.html" target="_blank" rel="noopener">袋井市休日急患診療室・一次救急</a></li><li><a href="https://www.pref.shizuoka.jp/bosaikinkyu/shobo/1064942.html" target="_blank" rel="noopener">静岡県 救急安心電話相談 #7119</a></li><li><a href="https://www.pref.shizuoka.jp/kodomokyoiku/kodomokosodate/kodomokyukyu/1024067.html" target="_blank" rel="noopener">静岡県 子ども医療電話相談 #8000</a></li></ul>
+<a class="kc-btn" href="https://www.city.fukuroi.shizuoka.jp/kenko_iryo/iryo/kyujitsukyukyu/11442.html">袋井市の当番医・受付時間を確認する</a>
+<ul class="kc-links"><li><a href="/life/health-medical/holiday-night-emergency-care/#guide-update">曜日別・年末年始の受診先の調べ方</a></li><li><a href="https://www.city.fukuroi.shizuoka.jp/kurashi_tetsuzuki/bosai_anzen/kyujitsukyukyu/11445.html" target="_blank" rel="noopener">袋井市休日急患診療室・一次救急</a></li><li><a href="https://www.pref.shizuoka.jp/bosaikinkyu/shobo/1064942.html" target="_blank" rel="noopener">静岡県 救急安心電話相談 #7119</a></li><li><a href="https://www.pref.shizuoka.jp/kodomokyoiku/kodomokosodate/kodomokyukyu/1024067.html" target="_blank" rel="noopener">静岡県 子ども医療電話相談 #8000</a></li></ul>
 <p class="kc-note">迷ったら <b>#7119</b>（大人の救急相談）、子どもは <b>#8000</b>。命に関わるときは迷わず <b>119</b>。</p>
 </section>
 
 <section class="kc-box" id="kc-dl">
-<h2><span aria-hidden="true">⏰</span> 給付金・手続きの締切カレンダー</h2>
-<p>この冬〜春に、暮らしと家計に関わる主な締切です。残り日数は自動で表示されます。</p>
-<ol class="kc-dls"><li class="kc-dl" data-date="2026-12-28"><span class="kc-date">12/28</span><span class="kc-tag">手続き</span><b>年内の役所窓口は多くが12月28日まで</b><small>年末年始（12/29〜1/3）は閉庁が一般的。証明書や届出は年内に。</small><span class="kc-left"></span></li><li class="kc-dl" data-date="2026-12-31"><span class="kc-date">12/31</span><span class="kc-tag">税</span><b>ふるさと納税の2026年分寄附</b><small>2026年分の控除にしたい寄附は12月31日まで。</small><span class="kc-left"></span></li><li class="kc-dl" data-date="2027-01-10"><span class="kc-date">1/10</span><span class="kc-tag">税</span><b>ふるさと納税 ワンストップ特例申請書</b><small>寄附先自治体へ翌年1月10日必着が原則。</small><span class="kc-left"></span></li><li class="kc-dl" data-date="2027-02-01"><span class="kc-date">2/1</span><span class="kc-tag">税</span><b>償却資産の申告（賃貸・事業用資産がある方）</b><small>1月31日が日曜のため2月1日まで。</small><span class="kc-left"></span></li><li class="kc-dl" data-date="2027-03-15"><span class="kc-date">3/15</span><span class="kc-tag">税</span><b>確定申告・住民税申告（2/16〜3/15）</b><small>医療費控除・年金受給者の申告もこの期間。贈与税も3/15まで。</small><span class="kc-left"></span></li><li class="kc-dl" data-date="2027-03-31"><span class="kc-date">3/31</span><span class="kc-tag">給付金</span><b>年度末：給付金・補助金の申請締切が集中</b><small>市町の給付金・補助金は年度末締切が多い。公式の新着情報で確認。</small><span class="kc-left"></span></li></ol>
+<h2><span aria-hidden="true">⏰</span> 手続きの締切と年末の窓口</h2>
+<p>2026年12月〜2027年3月の主な日程です。申請方法によって、受付時間や郵送の期限が異なります。</p>
+<p id="kc-ended" hidden>この期間の掲載日程は終了しました。新しい日程は各項目の公式案内でご確認ください。</p>
+<ol class="kc-dls">
+<li class="kc-dl" data-date="2026-12-28"><time class="kc-date" datetime="2026-12-28">12/28</time><span class="kc-tag">窓口</span><b>年内に市役所の窓口で証明書を取る</b><small>12月29日〜1月3日は通常窓口が休みです。 <a href="/life/start-living/city-hall-branches/#guide-update">本庁・浅羽支所の窓口</a></small><span class="kc-left"></span></li>
+<li class="kc-dl" data-date="2026-12-31"><time class="kc-date" datetime="2026-12-31">12/31</time><span class="kc-tag">税</span><b>2026年分のふるさと納税</b><small>年内の扱いになる決済期限は、寄附先と支払方法ごとに確認してください。 <a href="https://www.city.fukuroi.shizuoka.jp/soshiki/brand/brandkakari/furusatonouzei/1534477885716.html">袋井市の特例申請の案内</a></small><span class="kc-left"></span></li>
+<li class="kc-dl" data-date="2027-01-10"><time class="kc-date" datetime="2027-01-10">1/10</time><span class="kc-tag">税</span><b>ふるさと納税のワンストップ特例申請</b><small>原則として寄附先に1月10日必着です。郵送の方は早めに投函してください。 <a href="https://www.city.fukuroi.shizuoka.jp/soshiki/brand/brandkakari/furusatonouzei/1534477885716.html">市の申請方法</a></small><span class="kc-left"></span></li>
+<li class="kc-dl" data-date="2027-02-01"><time class="kc-date" datetime="2027-02-01">2/1</time><span class="kc-tag">税</span><b>令和9年度の償却資産の申告</b><small>事業用の資産をお持ちの方は、対象資産と申告書の様式を確認してください。 <a href="https://www.city.fukuroi.shizuoka.jp/soshiki/7/2/koteishisan/1422535334072.html">市の申告の手引き</a></small><span class="kc-left"></span></li>
+<li class="kc-dl" data-date="2027-02-28"><time class="kc-date" datetime="2027-02-28">2/28</time><span class="kc-tag">保育</span><b>4月入所の随時申込み</b><small>2月28日は日曜で窓口は休みです。窓口を利用する場合は事前に提出してください。 <a href="/life/family-grow/nursery-childcare/#nursery-rolling-2027">申込方法と必要書類</a></small><span class="kc-left"></span></li>
+<li class="kc-dl" data-date="2027-03-15"><time class="kc-date" datetime="2027-03-15">3/15</time><span class="kc-tag">税</span><b>令和8年分の所得税の確定申告</b><small>通常の申告期間は2月16日〜3月15日です。還付申告は取扱いが異なります。 <a href="https://www.nta.go.jp/publication/pamph/koho/kurashi/pdf/19.pdf#page=4">国税庁の申告期限（PDF）</a></small><span class="kc-left"></span></li>
+<li class="kc-dl" data-date="2027-03-31"><time class="kc-date" datetime="2027-03-31">3/31</time><span class="kc-tag">保育</span><b>5月入所の随時申込み</b><small>入所希望月により最終締切が異なります。 <a href="https://www.city.fukuroi.shizuoka.jp/soshiki/25/1/hoikuen/14725.html">市の令和9年度入所案内</a></small><span class="kc-left"></span></li>
+<li class="kc-dl" data-date="2027-03-31"><time class="kc-date" datetime="2027-03-31">3/31</time><span class="kc-tag">相続</span><b>2024年4月より前から相続による取得を知っていた不動産の登記</b><small>相続の開始と所有権の取得を知った時期によって期限が変わります。未登記の方はお早めに確認してください。 <a href="https://www.moj.go.jp/MINJI/minji05_00599.html">法務省の相続登記の案内</a></small><span class="kc-left"></span></li>
+</ol>
 <p class="kc-note">袋井市独自の給付金・補助金は、内容と締切を<a href="https://www.city.fukuroi.shizuoka.jp/" target="_blank" rel="noopener">袋井市公式サイト</a>の新着情報で必ず確認してください。</p>
 <h3>親・実家のことで期限がある手続き</h3>
 <ul class="kc-links">
-<li><b>相続放棄</b>：相続を知った日から3か月以内（家庭裁判所）</li>
-<li><b>準確定申告</b>：亡くなった方の所得の申告は4か月以内</li>
-<li><b>相続税の申告</b>：亡くなった日の翌日から10か月以内</li>
-<li><b>相続登記</b>：不動産の相続を知った日から3年以内（義務）</li>
+<li><a href="https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html">相続放棄（裁判所）</a>　自分が相続人になったことを知った時から原則3か月以内です。</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm">準確定申告（国税庁）</a>　必要な場合、相続の開始を知った日の翌日から原則4か月以内です。</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm">相続税の申告・納税（国税庁）</a>　必要な場合、亡くなったことを知った日の翌日から原則10か月以内です。</li>
+<li><a href="https://www.moj.go.jp/MINJI/minji05_00599.html">相続登記（法務省）</a>　自分について相続が始まったことと不動産の所有権を取得したことの両方を知った日から原則3年以内です。制度開始前の相続や遺産分割後の期限は法務省の案内を確認してください。</li>
 </ul>
-<p class="kc-note">実家の名義や空き家をどうするか迷ったら、期限が来る前に順番を整理しておくと慌てません。</p>
+<p class="kc-note"><a href="/tools/checklist/#land">相続した家・農地・山林の手続きチェックリスト</a> ／ <a href="/#house-guide">実家の片付け・空き家・売却の相談先</a></p>
 </section>
 
 <div class="kc-bm"><b><span aria-hidden="true">🔖</span> このページをブックマーク</b><br>スマホはブラウザの「共有」→「ホーム画面に追加」で、ごみの日をアプリのように開けます。</div>
 
 <h2>あわせて見る</h2>
 <ul class="kc-links"><li><a href="/life/start-living/garbage-sorting-calendar/">ごみの分別・収集日カレンダー</a></li><li><a href="/life/start-living/bulky-garbage-dropoff/">粗大ごみ・ごみの持ち込み</a></li><li><a href="/life/health-medical/night-holiday-medical/">夜間・休日の医療</a></li></ul>
-<p class="kc-note">最終確認日：2026/12/02 ／ 本ページは公式情報への入口を整理したものです。収集日・当番医・締切の最新情報は必ず公式ページで確認してください。</p>
-<script>
-(function(){
-var KEY='kc-district-fukuroi',sel=document.getElementById('kc-district'),btn=document.getElementById('kc-open');
-function sync(){btn.href=sel.value;}
-try{var v=localStorage.getItem(KEY);if(v){for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===v)sel.selectedIndex=i;}}catch(e){}
-sync();sel.addEventListener('change',function(){sync();try{localStorage.setItem(KEY,sel.value);}catch(e){}});
-var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-var wd='日月火水木金土'.charAt(today.getDay());
-document.getElementById('kc-today').textContent='今日は '+(today.getMonth()+1)+'月'+today.getDate()+'日（'+wd+'）。'+(today.getDay()===0||today.getDay()===6?'休日の受診は当番医を確認してから。':'ごみ出しは公式カレンダーで今日の品目を確認。');
-var first=true;
-document.querySelectorAll('.kc-dl').forEach(function(li){
- var p=li.getAttribute('data-date').split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),n=Math.round((d-today)/864e5),o=li.querySelector('.kc-left');
- if(n<0){li.classList.add('kc-past');o.textContent='締切済み';}
- else{o.textContent=n===0?'今日が締切':'あと'+n+'日';if(first){li.classList.add('kc-next');first=false;}}
-});
-})();
-</script>
+<p class="kc-note">収集日程・当番表の案内・掲載期限を2026年12月12日に確認 ／ 本ページは公式情報への入口を整理したものです。収集日・当番医・締切の最新情報は必ず公式ページで確認してください。</p>
+<script type="module" src="/assets/kurashi-calendar.js?v=20261212"></script>
 </div></main><!-- PART:footer:START --><style>.enshu-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:18px}.enshu-footer h2,.enshu-footer h3{border:0;padding:0;margin:0 0 8px;color:#fff;font-size:16px}.enshu-footer p{margin:0 0 8px}.enshu-footer ul{list-style:none;margin:0;padding:0}.enshu-footer li{margin:4px 0}.enshu-footer a,.enshu-footer li{display:flex;align-items:center;gap:.2rem}.footer-emoji{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:0 0 auto;font-size:1rem;margin-right:.35rem}.footer-favicon{display:inline-block;width:13px;height:13px;vertical-align:middle;margin-left:4px;border-radius:2px}@media(max-width:720px){.enshu-footer .wrap{grid-template-columns:1fr}}</style>
 <footer class="site enshu-footer"><div class="wrap">
 <section class="footer-brand" aria-labelledby="footer-title">

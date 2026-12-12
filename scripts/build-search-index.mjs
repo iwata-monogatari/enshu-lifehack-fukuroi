@@ -48,7 +48,7 @@ function main() {
     title: topic.title,
     category: topic.category,
     synonyms: topic.synonyms || [],
-    lead: extractLead(topic.href),
+    lead: topic.searchLead || extractLead(topic.href),
   }));
 
   const outPath = path.join(ROOT, 'search-index.json');
