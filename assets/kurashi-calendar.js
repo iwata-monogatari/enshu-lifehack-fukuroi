@@ -1,4 +1,4 @@
-import { pickup, todayInJapan } from './collection-dates.mjs';
+import { collectionSchedule, japanClock } from './collection-dates.mjs?v=20261212b';
 
 const byId = id => document.getElementById(id);
 const select = byId('kc-district');
@@ -6,12 +6,13 @@ const filter = byId('kc-filter');
 const message = byId('kc-result');
 const storageKey = 'kc-district-fukuroi';
 let districts = [];
-let today;
+let today, afterCutoff;
 
 function refreshToday() {
-  const date = todayInJapan();
-  if (date === today) return;
-  today = date;
+  const clock = japanClock();
+  if (clock.date === today && clock.afterCutoff === afterCutoff) return;
+  today = clock.date;
+  afterCutoff = clock.afterCutoff;
   const day = new Date(today + 'T00:00:00Z');
   byId('kc-today').textContent = new Intl.DateTimeFormat('ja-JP', {
     timeZone:'UTC', year:'numeric', month:'long', day:'numeric', weekday:'short'
@@ -32,16 +33,33 @@ function showPickup() {
   const selected = districts.find(([name]) => name === select.value);
   if (!selected) {
     message.textContent = select.options.length > 1
-      ? '自治会を選ぶと、今日を含む直近の収集日を表示します。'
+      ? '自治会を選ぶと、次の収集日が分かります。当日は朝8時30分に次回の表示に切り替わります。'
       : '一致する自治会がありません。地名を短くしてお試しください。';
     return;
   }
   const [name, weekdays] = selected;
   const heading = document.createElement('strong');
   heading.textContent = name + '　' + weekdays + '曜日';
-  const schedule = document.createElement('span');
-  schedule.textContent = pickup(weekdays, today);
-  message.replaceChildren(heading, schedule);
+  const clock = japanClock();
+  const {dates, passed, notice} = collectionSchedule(weekdays, clock.date, clock.afterCutoff);
+  const items = [heading];
+  if (passed) {
+    const note = document.createElement('small');
+    note.textContent = '本日のごみ出しの締切（朝8時30分）を過ぎました。';
+    items.push(note);
+  }
+  if (notice) items.push(notice);
+  dates.forEach(({iso, label}, index) => {
+    const row = document.createElement('span');
+    const title = document.createElement('b');
+    title.textContent = iso === clock.date ? '本日' : index ? 'その次' : '次回';
+    const time = document.createElement('time');
+    time.dateTime = iso;
+    time.textContent = label;
+    row.append(title, time);
+    items.push(row);
+  });
+  message.replaceChildren(...items);
 }
 
 function normalize(value) {
@@ -92,10 +110,14 @@ async function init() {
   }
 }
 
-refreshToday();
 init();
 window.addEventListener('pageshow', refreshToday);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) refreshToday();
 });
-setInterval(refreshToday, 60000);
+// Align the switch to the first minute at the cutoff, even on a long-open tab.
+function tick() {
+  refreshToday();
+  setTimeout(tick, 60000 - Date.now() % 60000);
+}
+tick();

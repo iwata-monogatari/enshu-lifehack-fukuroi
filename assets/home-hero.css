@@ -41,7 +41,7 @@ body.home #home-title {
 }
 body.home .cover-note {font-size:.86rem;color:#34564f;margin:.75rem 0 1.25rem}
 body.home .cover-note a,.cover-links a:hover,.news-more a:hover,.menu-heading>a:hover,.notice-end a {text-decoration:underline}
-body.home .cover-note a {font-weight:700}
+body.home .cover-note a {font-weight:700;display:inline-block}
 body.home .site-search {position:relative;padding:0;margin:0;border:0;border-radius:0;background:none}
 body.home .search-row {
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:4px;
@@ -72,6 +72,7 @@ body.home .search-hit:hover {border-color:var(--pine)}
   color:white;font-size:.94rem;padding:3rem 1.4rem 1rem;line-height:1.6;
 }
 body.home .cover-photo a {color:#fff;font-weight:700;text-decoration:underline}
+.cover-photo small span {display:inline-block}
 .cover-photo small {display:block;margin-top:.12rem;font-size:.73rem}
 .home-cover:has(.search-results:not(:empty)) .cover-photo {border-radius:0 0 0 20px}
 body.home #urgent-guide {
@@ -158,7 +159,7 @@ body.home #shashinkan a {text-decoration:underline}
   .cover-links {margin-top:2px;justify-content:space-between;gap:0 .35rem}
   .cover-links a {font-size:clamp(.73rem,3.2vw,.86rem)}
   .cover-photo {min-height:0;height:clamp(8.25rem,35vw,12rem)}
-  .cover-photo img {object-position:center 52%}
+  .cover-photo img {object-position:center 82%}
   .cover-photo figcaption {padding:2rem .8rem .45rem;font-size:.82rem;line-height:1.4}
   .cover-photo small {font-size:.69rem}
   .home-cover:has(.search-results:not(:empty)) .cover-photo {display:none}
@@ -178,6 +179,7 @@ body.home #shashinkan a {text-decoration:underline}
   body.home .category-accordion {grid-template-columns:1fr}
   body.home details.category summary {min-height:68px;padding:12px}
   body.home .house-support a {width:100%}
+  body.home #house-guide {font-size:clamp(1rem,4.8vw,1.3rem)}
   body.home .news-list a {grid-template-columns:minmax(0,1fr) auto;gap:.12rem .65rem;padding:.75rem .25rem;font-size:.96rem}
   .news-list :is(time,.news-tag) {font-size:.82rem}
   .news-list a::after {grid-column:2;grid-row:1/3}
